@@ -16,6 +16,7 @@ UNIFIED_SOURCES += [
     "AtomicsObject.cpp",
     "BigInt.cpp",
     "Boolean.cpp",
+    "Composite.cpp",
     "DataViewObject.cpp",
     "Date.cpp",
     "Eval.cpp",

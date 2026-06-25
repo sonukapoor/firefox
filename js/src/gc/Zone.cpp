@@ -738,6 +738,10 @@ void Zone::traceRootsInMajorGC(JSTracer* trc) {
   // Trace zone script-table roots. See comment below for justification re:
   // calling this only during major (non-nursery) collections.
   traceScriptTableRoots(trc);
+
+  for (CompartmentsInZoneIter comp(this); !comp.done(); comp.next()) {
+    comp->traceRoots(trc);
+  }
 }
 
 void Zone::traceScriptTableRoots(JSTracer* trc) {
@@ -892,6 +896,10 @@ void Zone::finishRoots() {
 
   for (RealmsInZoneIter r(this); !r.done(); r.next()) {
     r->finishRoots();
+  }
+
+  for (CompartmentsInZoneIter comp(this); !comp.done(); comp.next()) {
+    comp->finishRoots();
   }
 }
 
